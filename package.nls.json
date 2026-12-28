@@ -1,0 +1,10 @@
+{
+  "view.container.title": "OpenCode Agents",
+  "view.agents.name": "Agents & Permissions",
+  "command.refresh.title": "Refresh Agents",
+  "command.cyclePermission.title": "Toggle Permission (Allow / Ask / Deny)",
+  "command.openFile.title": "Open Agent Markdown File",
+  "command.applyPermissionPreset.title": "Apply Permission Preset",
+  "command.addCustomResourceRule.title": "Add Custom Resource Rule (+)",
+  "command.deleteCustomResourceRule.title": "Delete Custom Resource Rule"
+}

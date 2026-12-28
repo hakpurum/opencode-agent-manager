@@ -1,0 +1,29 @@
+name: Publish extension
+
+on:
+  release:
+    types:
+      - published
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm audit --omit=dev
+      - run: npm run check-types
+      - run: npm run lint
+      - run: xvfb-run -a npm test
+      - name: Verify release tag
+        run: node -e "const v=require('./package.json').version; if (process.env.GITHUB_REF_NAME !== `v${v}`) { throw new Error(`Release tag must be v${v}`); }"
+      - run: npx vsce publish --oidc

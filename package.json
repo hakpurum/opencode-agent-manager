@@ -1,0 +1,169 @@
+{
+  "name": "opencode-agent-manager",
+  "displayName": "OpenCode Agent Manager",
+  "description": "Manage project and global OpenCode agent permissions directly from VS Code.",
+  "version": "0.1.0",
+  "publisher": "hakpurum",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#111827",
+    "theme": "dark"
+  },
+  "homepage": "https://github.com/hakpurum/opencode-agent-manager#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hakpurum/opencode-agent-manager.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hakpurum/opencode-agent-manager/issues"
+  },
+  "qna": "https://github.com/hakpurum/opencode-agent-manager/issues",
+  "keywords": [
+    "opencode",
+    "agent",
+    "permissions",
+    "security",
+    "ai"
+  ],
+  "engines": {
+    "vscode": "^1.150.0"
+  },
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": false
+  },
+  "categories": [
+    "Other",
+    "Machine Learning"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "l10n": "./l10n",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "opencode-agents-container",
+          "title": "%view.container.title%",
+          "icon": "$(robot)"
+        }
+      ]
+    },
+    "views": {
+      "opencode-agents-container": [
+        {
+          "id": "opencodeAgentsView",
+          "name": "%view.agents.name%",
+          "icon": "$(robot)"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "opencodeAgents.refresh",
+        "title": "%command.refresh.title%",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "opencodeAgents.cyclePermission",
+        "title": "%command.cyclePermission.title%"
+      },
+      {
+        "command": "opencodeAgents.openFile",
+        "title": "%command.openFile.title%",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "opencodeAgents.applyPermissionPreset",
+        "title": "%command.applyPermissionPreset.title%",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "opencodeAgents.addCustomResourceRule",
+        "title": "%command.addCustomResourceRule.title%",
+        "icon": "$(add)"
+      },
+      {
+        "command": "opencodeAgents.deleteCustomResourceRule",
+        "title": "%command.deleteCustomResourceRule.title%",
+        "icon": "$(trash)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "opencodeAgents.refresh",
+          "when": "view == opencodeAgentsView",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "opencodeAgents.openFile",
+          "when": "view == opencodeAgentsView && viewItem == agent",
+          "group": "inline"
+        },
+        {
+          "command": "opencodeAgents.applyPermissionPreset",
+          "when": "view == opencodeAgentsView && viewItem == agent",
+          "group": "1_permissions"
+        },
+        {
+          "command": "opencodeAgents.addCustomResourceRule",
+          "when": "view == opencodeAgentsView && viewItem == permission",
+          "group": "1_permissions"
+        },
+        {
+          "command": "opencodeAgents.deleteCustomResourceRule",
+          "when": "view == opencodeAgentsView && viewItem == customResourceRule",
+          "group": "1_permissions"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test",
+    "package:vsix": "vsce package"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "@types/vscode": "^1.150.0",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.1",
+    "eslint": "^10.5.0",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.61.1"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "js-yaml": "^5.6.1"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "view.container.title": "OpenCode Ajanları",
+  "view.agents.name": "Ajanlar ve İzinler",
+  "command.refresh.title": "Ajanları Yenile",
+  "command.cyclePermission.title": "İzni Değiştir (Allow / Ask / Deny)",
+  "command.openFile.title": "Ajan Markdown Dosyasını Aç",
+  "command.applyPermissionPreset.title": "İzin Şablonu Uygula",
+  "command.addCustomResourceRule.title": "Özel Resource Kuralı Ekle (+)",
+  "command.deleteCustomResourceRule.title": "Özel Resource Kuralını Sil"
+}

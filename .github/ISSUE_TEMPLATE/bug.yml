@@ -1,0 +1,38 @@
+name: Bug report
+description: Report reproducible incorrect behavior.
+labels:
+  - bug
+body:
+  - type: checkboxes
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked existing issues and removed sensitive information.
+          required: true
+  - type: textarea
+    attributes:
+      label: Steps to reproduce
+      description: Provide the smallest reliable reproduction.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Environment
+      description: VS Code, extension, OpenCode, and operating system versions.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Agent frontmatter example
+      description: Remove private paths, tokens, and other sensitive data.
+      render: yaml
