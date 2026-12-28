@@ -5,6 +5,8 @@ Manage project and global OpenCode agent permissions from a dedicated VS Code vi
 The extension shows agent Markdown files, edits their OpenCode V2 `permissions` frontmatter,
 and supports English and Turkish UI.
 
+![OpenCode Agent Manager permissions view](images/agent-manager-view.png)
+
 ## Features
 
 - Browse project agents under `.opencode/agents/`.
